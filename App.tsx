@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Menu } from 'lucide-react';
 import Sidebar from './components/Sidebar';
@@ -20,10 +19,7 @@ const Dashboard: React.FC<{ onChangeView: (view: AppView) => void; userName: str
     </div>
 
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <button 
-        onClick={() => onChangeView(AppView.CHAT)}
-        className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-indigo-300 transition-all text-left group"
-      >
+      <button onClick={() => onChangeView(AppView.CHAT)} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-indigo-300 transition-all text-left group">
         <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-indigo-600 transition-colors">
           <span className="text-2xl">💬</span>
         </div>
@@ -31,10 +27,7 @@ const Dashboard: React.FC<{ onChangeView: (view: AppView) => void; userName: str
         <p className="text-slate-600 text-sm">Practice conversation with an intelligent AI that corrects you in real-time.</p>
       </button>
 
-      <button 
-        onClick={() => onChangeView(AppView.VOCABULARY)}
-        className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-purple-300 transition-all text-left group"
-      >
+      <button onClick={() => onChangeView(AppView.VOCABULARY)} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-purple-300 transition-all text-left group">
         <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-purple-600 transition-colors">
           <span className="text-2xl">📚</span>
         </div>
@@ -42,10 +35,7 @@ const Dashboard: React.FC<{ onChangeView: (view: AppView) => void; userName: str
         <p className="text-slate-600 text-sm">Generate curated word lists based on themes you are interested in.</p>
       </button>
 
-      <button 
-        onClick={() => onChangeView(AppView.GRAMMAR)}
-        className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-emerald-300 transition-all text-left group"
-      >
+      <button onClick={() => onChangeView(AppView.GRAMMAR)} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-emerald-300 transition-all text-left group">
         <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-600 transition-colors">
           <span className="text-2xl">✍️</span>
         </div>
@@ -53,10 +43,7 @@ const Dashboard: React.FC<{ onChangeView: (view: AppView) => void; userName: str
         <p className="text-slate-600 text-sm">Analyze your writing for errors and get detailed explanations.</p>
       </button>
 
-      <button 
-        onClick={() => onChangeView(AppView.PRONUNCIATION)}
-        className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-rose-300 transition-all text-left group"
-      >
+      <button onClick={() => onChangeView(AppView.PRONUNCIATION)} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-lg hover:border-rose-300 transition-all text-left group">
         <div className="w-12 h-12 bg-rose-100 rounded-xl flex items-center justify-center mb-4 group-hover:bg-rose-600 transition-colors">
           <span className="text-2xl">🎙️</span>
         </div>
@@ -74,7 +61,6 @@ const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Check for existing session
     const currentUser = getCurrentUser();
     setUser(currentUser);
     setIsLoading(false);
@@ -109,16 +95,14 @@ const App: React.FC = () => {
     );
   }
 
-  // If not logged in, show Auth Screen
   if (!user) {
     return <AuthScreen onLogin={setUser} />;
   }
 
-  // Main App Layout
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden">
-      <Sidebar 
-        currentView={currentView} 
+      <Sidebar
+        currentView={currentView}
         onChangeView={setCurrentView}
         isMobileOpen={isMobileOpen}
         setIsMobileOpen={setIsMobileOpen}
@@ -127,36 +111,29 @@ const App: React.FC = () => {
       />
 
       <main className="flex-1 flex flex-col h-full overflow-hidden relative">
-        {/* Mobile Header */}
         <div className="md:hidden flex items-center justify-between p-4 bg-white border-b border-slate-200">
-           <div className="flex items-center gap-3">
-             {/* Logo Image Placeholder - Ensure hoasen.png is in the root directory */}
-             <img 
-              src="hoasen.png" 
-              alt="Hoa Sen Logo" 
+          <div className="flex items-center gap-3">
+            <img
+              src="hoasen.png"
+              alt="Hoa Sen Logo"
               className="w-8 h-8 object-contain"
               onError={(e) => {
-                // Fallback if image is missing
                 e.currentTarget.style.display = 'none';
                 e.currentTarget.nextElementSibling?.classList.remove('hidden');
               }}
             />
-             {/* Fallback element in case image is not found yet */}
-             <div className="hidden w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold">H</span>
-             </div>
-             <span className="font-bold text-slate-800">Hoa Sen EngApp</span>
-           </div>
-           <button onClick={() => setIsMobileOpen(true)} className="text-slate-600">
-             <Menu size={24} />
-           </button>
+            <div className="hidden w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold">H</span>
+            </div>
+            <span className="font-bold text-slate-800">Hoa Sen EngApp</span>
+          </div>
+          <button onClick={() => setIsMobileOpen(true)} className="text-slate-600">
+            <Menu size={24} />
+          </button>
         </div>
 
-        {/* Main Content Area */}
         <div className="flex-1 overflow-y-auto p-4 md:p-8">
-          <div className="max-w-6xl mx-auto h-full">
-            {renderContent()}
-          </div>
+          <div className="max-w-6xl mx-auto h-full">{renderContent()}</div>
         </div>
       </main>
     </div>
