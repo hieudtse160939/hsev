@@ -1,0 +1,7 @@
+{
+  "name": "Hoa Sen EngApp - English Learning Hub",
+  "description": "A comprehensive English learning application powered by Gemini. Features include an AI conversational tutor, theme-based vocabulary generator, and an advanced grammar checker.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
